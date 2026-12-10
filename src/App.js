@@ -51,7 +51,7 @@ function App() {
 
   const loadBalance = async (address) => {
     try {
-      const res = await fetch("https://api.mainnet-beta.solana.com", {
+      const res = await fetch("https://solana-rpc.publicnode.com", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -117,7 +117,7 @@ function App() {
 
   const handleAmount = (e) => {
     const v = e.target.value;
-    if (v === "" || /^\d*\.?\d*$/.test(v)) {
+    if (v === "" || /^\d*\.\d*$/.test(v)) {
       setAmount(v);
       setMessage("");
     }
