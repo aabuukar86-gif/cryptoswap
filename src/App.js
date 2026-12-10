@@ -17,7 +17,7 @@ function getProvider() {
 
 function App() {
   const [prices, setPrices] = useState({});
-  const [status, setStatus] = useState("Qiimaha waa la soo rarayaa...");
+  const [status, setStatus] = useState("Loading prices...");
   const [from, setFrom] = useState("SOL");
   const [to, setTo] = useState("USDC");
   const [amount, setAmount] = useState("");
@@ -39,9 +39,9 @@ function App() {
           p[sym] = data[TOKENS[sym].id].usd;
         });
         setPrices(p);
-        setStatus("Qiimo tooska ah (CoinGecko), " + new Date().toLocaleTimeString());
+        setStatus("Live price (CoinGecko), " + new Date().toLocaleTimeString());
       } catch (e) {
-        setStatus("Qiimaha lama helin. Sug ama dib u cusboonaysii.");
+        setStatus("Prices unavailable. Please wait or refresh.");
       }
     };
     load();
@@ -71,7 +71,7 @@ function App() {
   const connect = async () => {
     const provider = getProvider();
     if (!provider) {
-      setMessage("Phantom lama helin. Ka soo deji phantom.com.");
+      setMessage("Phantom was not found. Download it from phantom.com.");
       return;
     }
     try {
@@ -81,7 +81,7 @@ function App() {
       setMessage("");
       loadBalance(address);
     } catch (e) {
-      setMessage("Wallet lama xidhin (waa la diiday).");
+      setMessage("Wallet not connected (connection was declined).");
     }
   };
 
@@ -125,19 +125,19 @@ function App() {
 
   const swap = () => {
     if (!wallet) {
-      setMessage("Marka hore xidh Phantom wallet.");
+      setMessage("Please connect your Phantom wallet first.");
       return;
     }
     if (!rate) {
-      setMessage("Qiimaha weli lama helin.");
+      setMessage("Prices are not available yet.");
       return;
     }
     if (!amount || Number(amount) <= 0) {
-      setMessage("Geli qadar sax ah.");
+      setMessage("Enter a valid amount.");
       return;
     }
     setMessage(
-      "Tijaabo: " + amount + " " + from + " = " + received.toFixed(6) + " " + to + ". Swap dhab ah (Jupiter) waa tallaabada xigta."
+      "Demo: " + amount + " " + from + " = " + received.toFixed(6) + " " + to + ". Real swaps through Jupiter are the next step."
     );
   };
 
@@ -172,7 +172,7 @@ function App() {
         )}
 
         <div className="box">
-          <label>Waxaad bixinaysaa</label>
+          <label>You pay</label>
           <div className="row">
             <input
               type="text"
@@ -189,10 +189,10 @@ function App() {
           </div>
         </div>
 
-        <button className="flip" onClick={flip}>Beddel</button>
+        <button className="flip" onClick={flip}>Flip</button>
 
         <div className="box">
-          <label>Waxaad heleysaa</label>
+          <label>You receive</label>
           <div className="row">
             <input
               type="text"
@@ -214,7 +214,7 @@ function App() {
               ? "1 " + from + " = " + rate.toLocaleString(undefined, { maximumFractionDigits: 6 }) + " " + to
               : "..."}
           </span>
-          <span>Khidmad: 0.3%</span>
+          <span>Fee: 0.3%</span>
         </div>
 
         <button className="swap" onClick={swap}>Swap</button>
